@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Photo Gallery</title>
+    
+    <style>
+        /* Styles the main display box where images appear */
+        #image {
+            width: 575px;
+            height: 400px;
+            border: 5px solid black;
+            margin: 20px auto;
+            background-color: #8e8e8e;
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            color: #FFFFFF;
+            text-align: center;
+            line-height: 400px; 
+            font-size: 150%;
+            font-family: sans-serif;
+        }
+
+        .thumbnails {
+            text-align: center;
+        }
+
+        /* Styles the small preview images */
+        .preview {
+            width: 100px;
+            height: 100px;
+            border: 2px solid black;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="image">
+        Hover over an image below to display here.
+    </div>
+
+    <div class="thumbnails">
+        <img class="preview" 
+             alt="Mountain Landscape" 
+             src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/mountain.jpg" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img class="preview" 
+             alt="City Skyline" 
+             src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/city.jpg" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img class="preview" 
+             alt="Forest Path" 
+             src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/forest.jpg" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+    </div>
+
+    <script>
+        function upDate(previewPic) {
+            // 3a & 3b. Log info to verify the event is triggering
+            console.log("Event triggered: upDate");
+            console.log("Alt text: " + previewPic.alt);
+            console.log("Source: " + previewPic.src);
+
+            // 3c & 3e. Update the text and background image of the 'image' div
+            var display = document.getElementById('image');
+            display.innerHTML = previewPic.alt;
+            display.style.backgroundImage = "url('" + previewPic.src + "')";
+        }
+
+        function unDo() {
+            // 4a & 4b. Reset the div back to its original state
+            var display = document.getElementById('image');
+            display.style.backgroundImage = "url('')";
+            display.innerHTML = "Hover over an image below to display here.";
+        }
+    </script>
+
+</body>
+</html>
