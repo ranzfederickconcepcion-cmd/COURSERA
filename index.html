@@ -20,7 +20,6 @@
             line-height: 400px; 
             font-size: 150%;
             font-family: sans-serif;
-            /* Added transition for a smoother look */
             transition: 0.3s;
         }
 
@@ -35,11 +34,6 @@
             border: 2px solid black;
             margin: 10px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .preview:hover {
-            border-color: #ff0000;
         }
     </style>
 </head>
@@ -72,29 +66,21 @@
 
     <script>
         function upDate(previewPic) {
-            // 1. Log info to verify the event is triggering
+            // 3a & 3b. Confirm event triggering and log information
             console.log("Event triggered: upDate");
             console.log("Alt text: " + previewPic.alt);
             console.log("Source: " + previewPic.src);
 
-            // 2. Select the display div
+            // 3c & 3e. Update the text and background image of the 'image' div
             var display = document.getElementById('image');
-            
-            // 3. Update the text to match the 'alt' attribute
             display.innerHTML = previewPic.alt;
-            
-            // 4. Update the background image to match the 'src' attribute
             display.style.backgroundImage = "url('" + previewPic.src + "')";
         }
 
         function unDo() {
-            // 1. Select the display div
+            // 4a & 4b. Reset the background and text to original values
             var display = document.getElementById('image');
-            
-            // 2. Reset the background image back to empty
             display.style.backgroundImage = "url('')";
-            
-            // 3. Reset the text back to the original prompt
             display.innerHTML = "Hover over an image below to display here.";
         }
     </script>
