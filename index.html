@@ -20,6 +20,8 @@
             line-height: 400px; 
             font-size: 150%;
             font-family: sans-serif;
+            /* Added transition for a smoother look */
+            transition: 0.3s;
         }
 
         .thumbnails {
@@ -33,6 +35,11 @@
             border: 2px solid black;
             margin: 10px;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .preview:hover {
+            border-color: #ff0000;
         }
     </style>
 </head>
@@ -46,40 +53,48 @@
     <div class="thumbnails">
         <img class="preview" 
              alt="Mountain Landscape" 
-             src="https://www.freepik.com/free-photos-vectors/mountain-landscape" 
+             src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/mountain.jpg" 
              onmouseover="upDate(this)" 
              onmouseout="unDo()">
 
         <img class="preview" 
              alt="City Skyline" 
-             src="https://theplanetd.com/best-city-skylines-in-the-world/" 
+             src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/city.jpg" 
              onmouseover="upDate(this)" 
              onmouseout="unDo()">
 
         <img class="preview" 
              alt="Forest Path" 
-             src="https://stockcake.com/i/forest-path-curves_1351493_82893" 
+             src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/forest.jpg" 
              onmouseover="upDate(this)" 
              onmouseout="unDo()">
     </div>
 
     <script>
         function upDate(previewPic) {
-            // 3a & 3b. Log info to verify the event is triggering
+            // 1. Log info to verify the event is triggering
             console.log("Event triggered: upDate");
             console.log("Alt text: " + previewPic.alt);
             console.log("Source: " + previewPic.src);
 
-            // 3c & 3e. Update the text and background image of the 'image' div
+            // 2. Select the display div
             var display = document.getElementById('image');
+            
+            // 3. Update the text to match the 'alt' attribute
             display.innerHTML = previewPic.alt;
+            
+            // 4. Update the background image to match the 'src' attribute
             display.style.backgroundImage = "url('" + previewPic.src + "')";
         }
 
         function unDo() {
-            // 4a & 4b. Reset the div back to its original state
+            // 1. Select the display div
             var display = document.getElementById('image');
+            
+            // 2. Reset the background image back to empty
             display.style.backgroundImage = "url('')";
+            
+            // 3. Reset the text back to the original prompt
             display.innerHTML = "Hover over an image below to display here.";
         }
     </script>
